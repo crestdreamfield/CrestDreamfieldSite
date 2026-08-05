@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crest Dreamfield Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #FAF9F5;
+            --navy-dark: #0A192F;
+            --navy-card: #0D223D;
+            --accent-gold: #E5A93B;
+            --accent-blue: #3498DB;
+            --text-dark: #1F2937;
+            --white: #FFFFFF;
+            --shadow: 0 10px 25px rgba(0,0,0,0.08);
+            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .handwritten {
+            font-family: 'Kalam', cursive;
+        }
+
+        /* NAVIGATION BAR */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--navy-dark);
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 6%;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--white);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .logo-img-frame {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            border: 2px solid var(--accent-gold);
+            background: #112240;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .logo-img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent-gold);
+        }
+
+        /* SECTIONS GENERAL */
+        .page-section {
+            display: none;
+            padding-top: 80px;
+            min-height: 100vh;
+        }
+
+        .page-section.active-page {
+            display: block;
+        }
+
+        /* HERO BANNER */
+        .hero-banner-container {
+            background-color: var(--navy-dark);
+            padding: 3rem 6% 4rem;
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            min-height: calc(100vh - 140px);
+        }
+
+        .hero-logo-side {
+            flex: 0 0 320px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-large-frame {
+            width: 280px;
+            height: 320px;
+            border-radius: 16px;
+            border: 2px dashed rgba(229, 169, 59, 0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            overflow: hidden;
+        }
+
+        .logo-large-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .hero-frame-side {
+            flex: 1;
+            border: 4px solid var(--accent-gold);
+            border-radius: 8px;
+            padding: 4rem 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: var(--navy-dark);
+            box-shadow: 0 0 30px rgba(229, 169, 59, 0.15);
+        }
+
+        .hero-title {
+            color: var(--white);
+            font-size: 3.8rem;
+            line-height: 1.15;
+            font-weight: 800;
+        }
+
+        .cta-sub-bar {
+            background-color: var(--navy-dark);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 1.2rem;
+            text-align: center;
+        }
+
+        .btn-banner {
+            display: inline-block;
+            background: transparent;
+            color: var(--white);
+            border: 1px solid var(--white);
+            padding: 0.75rem 3rem;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .btn-banner:hover {
+            background: var(--white);
+            color: var(--navy-dark);
+        }
+
+        .btn-gold {
+            background-color: var(--accent-gold);
+            color: var(--navy-dark);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(229, 169, 59, 0.3);
+        }
+
+        .section-padding {
+            padding: 5rem 8%;
+        }
+
+        .welcome-box {
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .welcome-box h2 {
+            font-size: 2.5rem;
+            color: var(--navy-dark);
+            margin-bottom: 1rem;
+        }
+
+        /* ELLIE SECTION */
+        .ellie-section {
+            background: var(--white);
+            border-radius: 16px;
+            margin: 0 6%;
+            padding: 3.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0,0,0,0.05);
+            gap: 2rem;
+        }
+
+        .ellie-dialogue-box {
+            max-width: 550px;
+        }
+
+        .ellie-dialogue-box h2 {
+            font-size: 2.2rem;
+            color: var(--navy-dark);
+            margin-bottom: 1rem;
+        }
+
+        .typewriter-text {
+            font-size: 1.6rem;
+            color: var(--accent-gold);
+            min-height: 70px;
+            margin-bottom: 1rem;
+        }
+
+        .ellie-img-frame {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 3px dashed var(--accent-gold);
+            background: #F4F6F8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #718096;
+            font-weight: 600;
+            text-align: center;
+            padding: 1rem;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .ellie-img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* CARDS & FRAMES GRID */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .storybook-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            border-top: 4px solid var(--accent-gold);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .storybook-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+
+        .program-poster-frame {
+            width: 100%;
+            height: 260px;
+            background: #F1F5F9;
+            border: 2px dashed #CBD5E1;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748B;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            overflow: hidden;
+        }
+
+        .program-poster-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-frame-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .image-placeholder-frame {
+            width: 100%;
+            height: 240px;
+            background: #F1F5F9;
+            border: 2px dashed #CBD5E1;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748B;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .image-placeholder-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* GENERAL POSTER BANNER */
+        .poster-section-container {
+            background: var(--navy-dark);
+            color: var(--white);
+            border-radius: 16px;
+            padding: 3rem;
+            margin: 3rem 0;
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .poster-frame {
+            flex: 0 0 320px;
+            height: 420px;
+            background: #1E293B;
+            border: 2px dashed var(--accent-gold);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            text-align: center;
+            padding: 1rem;
+            overflow: hidden;
+        }
+
+        .poster-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .poster-content-side {
+            flex: 1;
+        }
+
+        /* PORTAL & DASHBOARD */
+        .portal-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .login-card {
+            max-width: 420px;
+            margin: 2rem auto;
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--navy-dark);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            border: 1px solid #CBD5E1;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .dashboard-header {
+            background: var(--navy-dark);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .student-profile-info {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .student-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-gold);
+            background: #1E293B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--accent-gold);
+            font-size: 1.4rem;
+            overflow: hidden;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .journal-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .journal-img-frame {
+            width: 100%;
+            height: 220px;
+            background: #E2E8F0;
+            border-radius: 8px;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748B;
+            font-size: 0.9rem;
+            border: 2px dashed #CBD5E1;
+            overflow: hidden;
+        }
+
+        .journal-img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .feedback-box {
+            background: #FAF5FF;
+            border-left: 4px solid #9333EA;
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .badge-list {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .badge-item {
+            background: #FEF3C7;
+            color: #92400E;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        /* FAQ ACCORDION */
+        .faq-container {
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+
+        .faq-item {
+            background: var(--white);
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .faq-question {
+            padding: 1.25rem 1.5rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            color: var(--navy-dark);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem 1.25rem;
+            color: #4B5563;
+            display: none;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--navy-dark);
+            color: var(--white);
+            padding: 3rem 6% 2rem;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        @media(max-width: 900px) {
+            .hero-banner-container { flex-direction: column; padding: 2rem 4%; }
+            .hero-logo-side { flex: none; }
+            .hero-title { font-size: 2.5rem; }
+            .ellie-section { flex-direction: column; text-align: center; }
+            .poster-section-container { flex-direction: column; text-align: center; }
+            .dashboard-grid { grid-template-columns: 1fr; }
+            nav ul { gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header>
+        <a class="nav-logo" onclick="switchPage('home')">
+            <div class="logo-img-frame">
+                <img src="" alt="Logo" onerror="this.style.display='none'">
+            </div>
+            Crest Dreamfield Academy
+        </a>
+        <nav>
+            <ul>
+                <li><a onclick="switchPage('home')" class="active" id="nav-home">Home</a></li>
+                <li><a onclick="switchPage('programs')" id="nav-programs">Program</a></li>
+                <li><a onclick="switchPage('about')" id="nav-about">About Us</a></li>
+                <li><a onclick="switchPage('faq')" id="nav-faq">FAQ</a></li>
+                <li><a onclick="switchPage('portal')" id="nav-portal">Student Portal</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page-section active-page">
+        <!-- Hero Banner -->
+        <div class="hero-banner-container">
+            <div class="hero-logo-side">
+                <div class="logo-large-frame">
+                    <img src="" alt="Crest Logo" onerror="this.style.display='none'">
+                    <span>[ Crest Logo Frame ]</span>
+                </div>
+            </div>
+            <div class="hero-frame-side">
+                <h1 class="hero-title">Where learning begins with wonder</h1>
+            </div>
+        </div>
+        <div class="cta-sub-bar">
+            <a onclick="switchPage('contact')" class="btn-banner">Contact Us</a>
+        </div>
+
+        <!-- Welcome Section -->
+        <div class="section-padding welcome-box">
+            <h2>Welcome to Crest Dreamfield Academy</h2>
+            <p>A place where children discover, imagine, explore, and grow through meaningful adventures designed to inspire a lifelong love of learning.</p>
+        </div>
+
+        <!-- Meet Ellie Section -->
+        <div class="ellie-section">
+            <div class="ellie-dialogue-box">
+                <h2>Meet Ellie</h2>
+                <div class="typewriter-text handwritten" id="typewriter">I wonder what adventure we'll have today...</div>
+                <p>Every great adventure begins with curiosity. Join Ellie on daily discoveries!</p>
+                <button class="btn-gold" style="margin-top: 1.5rem;" onclick="switchPage('about')">Meet Ellie &rarr;</button>
+            </div>
+            <div class="ellie-img-frame">
+                <img src="" alt="Ellie Mascot" onerror="this.style.display='none'">
+                <span>[ Ellie Photo Frame ]</span>
+            </div>
+        </div>
+
+        <!-- Academy Poster Feature Section -->
+        <div class="section-padding">
+            <div class="poster-section-container">
+                <div class="poster-frame">
+                    <img src="" alt="Academy Poster" onerror="this.style.display='none'">
+                    <span>[ Main Poster Frame ]</span>
+                </div>
+                <div class="poster-content-side">
+                    <h2 style="color: var(--accent-gold); font-size: 2.2rem; margin-bottom: 1rem;">Adventure awaits at Crest Dreamfield!</h2>
+                    <p style="font-size: 1.1rem; opacity: 0.9;">Explore our latest event announcements, seasonal camps, and enrollment highlights right here. Join us in cultivating creative and compassionate minds!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRAMS PAGE -->
+    <section id="programs" class="page-section">
+        <div class="section-padding">
+            <h2 style="text-align: center; color: var(--navy-dark); font-size: 2.5rem;">Our Learning Programs</h2>
+            <p style="text-align: center; color: #64748B; margin-bottom: 2rem;">Explore our customized learning adventures below</p>
+            
+            <div class="cards-grid">
+                <!-- Program 1 -->
+                <div class="storybook-card">
+                    <div class="program-poster-frame">
+                        <img src="" alt="Wonder & Play Poster" onerror="this.style.display='none'">
+                        <span>[ Wonder & Play Poster Frame ]</span>
+                    </div>
+                    <h3 style="color: var(--navy-dark); font-size: 1.4rem; margin-bottom: 0.5rem;">Wonder & Play</h3>
+                    <p><strong>Age:</strong> 3 - 4 Years</p>
+                    <p style="margin-top: 0.5rem;">Open-ended exploration, sensory setups, and collaborative play designed to build early cognitive skills.</p>
+                </div>
+
+                <!-- Program 2 -->
+                <div class="storybook-card">
+                    <div class="program-poster-frame">
+                        <img src="" alt="Tutorial Center Poster" onerror="this.style.display='none'">
+                        <span>[ Tutorial Center Poster Frame ]</span>
+                    </div>
+                    <h3 style="color: var(--navy-dark); font-size: 1.4rem; margin-bottom: 0.5rem;">Tutorial Center</h3>
+                    <p><strong>Focus:</strong> Reading, Math, English</p>
+                    <p style="margin-top: 0.5rem;">Personalized academic support wrapped in playful, confidence-boosting exercises.</p>
+                </div>
+
+                <!-- Program 3 -->
+                <div class="storybook-card">
+                    <div class="program-poster-frame">
+                        <img src="" alt="Stay & Play Poster" onerror="this.style.display='none'">
+                        <span>[ Stay & Play Poster Frame ]</span>
+                    </div>
+                    <h3 style="color: var(--navy-dark); font-size: 1.4rem; margin-bottom: 0.5rem;">Stay & Play</h3>
+                    <p><strong>Focus:</strong> Art & Social Skills</p>
+                    <p style="margin-top: 0.5rem;">An imaginative afternoon sanctuary for building friendships and creative self-expression.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT US PAGE -->
+    <section id="about" class="page-section">
+        <div class="section-padding">
+            <div class="welcome-box" style="margin-bottom: 4rem;">
+                <h2>About Crest Dreamfield Academy</h2>
+                <p>Founded as an online tutorial center, Crest Dreamfield Academy grew into an offline sanctuary built on storybook-inspired learning. We are dedicated to creating a nurturing environment where curiosity is celebrated and every child feels safe to explore, imagine, and grow.</p>
+            </div>
+
+            <!-- Founders Section -->
+            <h2 style="text-align: center; color: var(--navy-dark); font-size: 2.2rem; margin-bottom: 1.5rem;">Meet Our Founders</h2>
+            <div class="cards-grid" style="max-width: 800px; margin: 0 auto 5rem;">
+                <div class="photo-frame-card">
+                    <div class="image-placeholder-frame">
+                        <img src="" alt="Founder Photo" onerror="this.style.display='none'">
+                        <span>[ Co-Founder Photo Frame ]</span>
+                    </div>
+                    <h3 style="color: var(--navy-dark);">Co-Founder</h3>
+                    <p style="font-size: 0.9rem; color: #64748B;">Visionary & Early Childhood Educator</p>
+                </div>
+                <div class="photo-frame-card">
+                    <div class="image-placeholder-frame">
+                        <img src="" alt="Founder Photo" onerror="this.style.display='none'">
+                        <span>[ Co-Founder Photo Frame ]</span>
+                    </div>
+                    <h3 style="color: var(--navy-dark);">Co-Founder</h3>
+                    <p style="font-size: 0.9rem; color: #64748B;">Academic Director & Curriculum Specialist</p>
+                </div>
+            </div>
+
+            <!-- Teachers Section -->
+            <h2 style="text-align: center; color: var(--navy-dark); font-size: 2.2rem; margin-bottom: 1.5rem;">Our Dedicated Teachers</h2>
+            <div class="cards-grid">
+                <div class="photo-frame-card">
+                    <div class="image-placeholder-frame">
+                        <img src="" alt="Teacher Photo" onerror="this.style.display='none'">
+                        <span>[ Teacher Photo Frame ]</span>
+                    </div>
+                    <h3 style="color: var(--navy-dark);">Teacher Emma</h3>
+                    <p style="font-size: 0.9rem; color: #64748B;">Lead Educator - Wonder & Play</p>
+                </div>
+                <div class="photo-frame-card">
+                    <div class="image-placeholder-frame">
+                        <img src="" alt="Teacher Photo" onerror="this.style.display='none'">
+                        <span>[ Teacher Photo Frame ]</span>
+                    </div>
+                    <h3 style="color: var(--navy-dark);">Teacher Sarah</h3>
+                    <p style="font-size: 0.9rem; color: #64748B;">Literacy & Reading Specialist</p>
+                </div>
+                <div class="photo-frame-card">
+                    <div class="image-placeholder-frame">
+                        <img src="" alt="Teacher Photo" onerror="this.style.display='none'">
+                        <span>[ Teacher Photo Frame ]</span>
+                    </div>
+                    <h3 style="color: var(--navy-dark);">Teacher Mark</h3>
+                    <p style="font-size: 0.9rem; color: #64748B;">Tutorial & Math Mentor</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ PAGE -->
+    <section id="faq" class="page-section">
+        <div class="section-padding">
+            <h2 style="text-align: center; color: var(--navy-dark); font-size: 2.5rem;">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">What ages do you accept? <span>+</span></div>
+                    <div class="faq-answer">We welcome adventurous learners starting from ages 2.5 up to 7 years old across our various programs.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">How do I enroll my child? <span>+</span></div>
+                    <div class="faq-answer">You can book a trial class or contact our administration directly via our contact form to secure registration.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STUDENT PORTAL PAGE -->
+    <section id="portal" class="page-section">
+        <div class="section-padding">
+            <!-- LOGIN VIEW -->
+            <div id="login-view" class="portal-container">
+                <div class="login-card">
+                    <h2 style="text-align: center; color: var(--navy-dark); margin-bottom: 0.5rem;">Student Portal</h2>
+                    <p style="text-align: center; color: #64748B; font-size: 0.9rem; margin-bottom: 1.5rem;">Log in to access your Adventure Journal</p>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label>Student Username</label>
+                            <input type="text" id="username" placeholder="Enter username" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="password" placeholder="Enter password" required>
+                        </div>
+                        <p id="login-error" style="color: #DC2626; font-size: 0.85rem; display: none; margin-bottom: 1rem;">Invalid credentials. Please try again.</p>
+                        <button type="submit" class="btn-gold" style="width: 100%;">Open Journal</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- LOGGED IN DASHBOARD VIEW -->
+            <div id="dashboard-view" class="portal-container" style="display: none;">
+                <div class="dashboard-header">
+                    <div class="student-profile-info">
+                        <div class="student-avatar">
+                            <span id="student-avatar-char">A</span>
+                        </div>
+                        <div>
+                            <h2 style="color: var(--white); font-size: 1.5rem;" id="student-name-display">Aerys</h2>
+                            <p style="color: var(--accent-gold); font-size: 0.9rem;" id="student-program-display">Program: Wonder & Play | Level 2</p>
+                        </div>
+                    </div>
+                    <button onclick="handleLogout()" class="btn-banner" style="padding: 0.5rem 1.25rem; font-size: 0.85rem;">Log Out</button>
+                </div>
+
+                <div class="dashboard-grid" id="dashboard-content">
+                    <!-- Dynamic Student Content -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT PAGE -->
+    <section id="contact" class="page-section">
+        <div class="section-padding welcome-box">
+            <h2>Contact Us</h2>
+            <p>Have questions or ready to book a trial? Reach out to us directly!</p>
+            <div style="margin-top: 2rem;">
+                <a href="mailto:info@crestdreamfield.com" class="btn-gold">Email Our Office</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3 style="color: var(--accent-gold); font-size: 1.5rem;">Crest Dreamfield Academy</h3>
+                <p style="font-size: 0.9rem; opacity: 0.8;">Where learning begins with wonder.</p>
+            </div>
+            <div>
+                <p style="font-size: 0.9rem;">Email: info@crestdreamfield.com</p>
+            </div>
+        </div>
+        <p style="margin-top: 2rem; opacity: 0.5; font-size: 0.85rem;">&copy; 2026 Crest Dreamfield Academy. All rights reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT CONTROLS WITH LIVE GOOGLE SHEETS API -->
+    <script>
+        const GOOGLE_SHEET_API_URL = "https://script.google.com/macros/s/AKfycbxaTEA7o3BrxPcws4CsH2cfzpEfVaTzV9OOI2eduqIOZCOQpyi4_A7veD4Ude-lfjDjhg/exec";
+
+        let studentDatabase = {};
+
+        // Fetch live student database from Google Sheets
+        async function fetchStudentData() {
+            try {
+                const response = await fetch(GOOGLE_SHEET_API_URL);
+                studentDatabase = await response.json();
+                console.log("Student Data Loaded:", studentDatabase);
+            } catch (err) {
+                console.error("Error loading Google Sheet data:", err);
+            }
+        }
+        fetchStudentData();
+
+        function switchPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active-page');
+            });
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            document.getElementById(pageId).classList.add('active-page');
+            const activeNav = document.getElementById('nav-' + pageId);
+            if(activeNav) activeNav.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // TYPEWRITER ANIMATION
+        const sentences = [
+            "I wonder what adventure we'll have today...",
+            "I wonder who my next adventure buddy will be...",
+            "I wonder what we'll discover together..."
+        ];
+        let sentenceIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typewriterElement = document.getElementById("typewriter");
+
+        function typeLoop() {
+            const currentSentence = sentences[sentenceIndex];
+            if (isDeleting) {
+                typewriterElement.textContent = currentSentence.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typewriterElement.textContent = currentSentence.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 30 : 70;
+
+            if (!isDeleting && charIndex === currentSentence.length) {
+                speed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                sentenceIndex = (sentenceIndex + 1) % sentences.length;
+                speed = 500;
+            }
+
+            setTimeout(typeLoop, speed);
+        }
+        setTimeout(typeLoop, 1000);
+
+        // FAQ ACCORDION
+        function toggleFaq(element) {
+            const parent = element.parentElement;
+            parent.classList.toggle('open');
+            const span = element.querySelector('span');
+            span.textContent = parent.classList.contains('open') ? '-' : '+';
+        }
+
+        // LOGIN HANDLER
+        function handleLogin(event) {
+            event.preventDefault();
+            const user = document.getElementById('username').value.trim().toLowerCase();
+            const pass = document.getElementById('password').value.trim();
+            const errorMsg = document.getElementById('login-error');
+
+            if (studentDatabase[user] && String(studentDatabase[user].password) === pass) {
+                renderStudentDashboard(studentDatabase[user]);
+            } else {
+                errorMsg.textContent = "Invalid username or password. Please try again.";
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        function renderStudentDashboard(student) {
+            document.getElementById('login-error').style.display = 'none';
+            document.getElementById('login-view').style.display = 'none';
+            document.getElementById('dashboard-view').style.display = 'block';
+
+            document.getElementById('student-name-display').textContent = student.name;
+            document.getElementById('student-program-display').textContent = student.program;
+            document.getElementById('student-avatar-char').textContent = student.avatarChar || student.name.charAt(0);
+
+            const container = document.getElementById('dashboard-content');
+            
+            let journalHTML = '';
+            if(student.journals && student.journals.length > 0) {
+                student.journals.forEach(j => {
+                    journalHTML += `
+                        <div class="journal-card">
+                            <h4 style="color: var(--navy-dark); font-size: 1.2rem;">${j.title}</h4>
+                            <p style="font-size: 0.85rem; color: #64748B;">Date: ${j.date} | Guide: ${j.teacher}</p>
+                            <div class="journal-img-frame">
+                                <img src="" alt="Journal Activity Photo" onerror="this.style.display='none'">
+                                <span>${j.imageFrameText || '[ Activity Photo Frame ]'}</span>
+                            </div>
+                            <p>${j.summary}</p>
+                            <div class="feedback-box">
+                                <strong>Teacher's Feedback:</strong> "${j.feedback}"
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                journalHTML = `<div class="journal-card"><p>No journal entries found yet.</p></div>`;
+            }
+
+            let badgesHTML = student.badges ? student.badges.map(b => `<span class="badge-item">${b}</span>`).join('') : '';
+
+            container.innerHTML = `
+                <div>
+                    <h3 style="color: var(--navy-dark); margin-bottom: 1rem;">Adventure Journal Entries</h3>
+                    ${journalHTML}
+                </div>
+                <div>
+                    <div class="journal-card">
+                        <h4 style="color: var(--navy-dark);">Earned Badges</h4>
+                        <div class="badge-list">${badgesHTML || '<span>No badges yet</span>'}</div>
+                    </div>
+                    <div class="journal-card">
+                        <h4 style="color: var(--navy-dark);">Attendance Record</h4>
+                        <p style="font-size: 1.8rem; font-weight: 700; color: var(--navy-dark); margin-top: 0.5rem;">${student.attendance || '0%'}</p>
+                        <p style="font-size: 0.85rem; color: #64748B;">${student.sessions || ''}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleLogout() {
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('dashboard-view').style.display = 'none';
+            document.getElementById('login-view').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
